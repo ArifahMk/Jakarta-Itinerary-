@@ -43,6 +43,7 @@ h3{margin:28px 0 10px}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .res .card p{margin:2px 0 10px;color:var(--mute);font-size:.88rem}
 .foot{color:var(--mute);font-size:.8rem;margin-top:24px}
+.food{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.food .card b{display:block}.food .card p{margin:2px 0 10px;color:var(--mute);font-size:.85rem}
 </style>
 </head>
 <body>
@@ -50,7 +51,7 @@ h3{margin:28px 0 10px}
   <h1>Jakarta &amp; Bandung ✈️</h1>
   <div class="sub">26–30 January 2027 · Kuala Lumpur → Jakarta → Bandung → Kuala Lumpur</div>
   <div class="pills">
-    <span class="pill">🏨 Grand Thamrin Hotel</span>
+    <span class="pill">🏨 Hotel Des Indes, Menteng</span>
     <span class="pill">💆 Taman Sari Royal Heritage Spa</span>
     <span class="pill">🍽️ Tuan Mudo · Kampung Kecil</span>
     <span class="pill">🚄 Whoosh 8:00 AM, Wed</span>
@@ -64,6 +65,8 @@ h3{margin:28px 0 10px}
   </div>
   <h3>Reservations &amp; bookings</h3>
   <div class="res" id="res"></div>
+  <h3>Food to try 🍴</h3>
+  <div class="food" id="food"></div>
   <p class="foot">Tap any activity to load its map. “Reserve” buttons open the place on Google Maps (which shows booking options where the venue offers them) or the official ticket site. Check opening hours before you go.</p>
 </main>
 <script>
@@ -72,9 +75,9 @@ const BOOK = q => "https://www.google.com/search?q=" + encodeURIComponent(q + " 
 const DAYS = [
 {d:"Day 1",date:"Tue, 26 Jan",iso:"2027-01-26",t:"Arrival + Pasar Kue",s:[
  {tm:"21:50",t:"Arrive at CGK",n:"Soekarno–Hatta Airport",q:"Soekarno-Hatta International Airport Terminal"},
- {tm:"22:30–23:30",t:"Transfer to hotel",n:"Grand Thamrin Hotel",q:"Grand Thamrin Hotel Jakarta",r:[["Book hotel",BOOK("Grand Thamrin Hotel Jakarta")]]},
+ {tm:"22:30–23:30",t:"Transfer to hotel",n:"Hotel Des Indes, Menteng",q:"Hotel Des Indes Menteng Jakarta",r:[["Book hotel",BOOK("Hotel Des Indes Menteng Jakarta")]]},
  {tm:"23:30–01:30",t:"Pasar Kue Subuh Senen",n:"Late-night traditional cake market",q:"Pasar Kue Subuh Senen Jakarta"},
- {tm:"01:30",t:"Return to hotel & rest",n:"Grand Thamrin Hotel",q:"Grand Thamrin Hotel Jakarta"}]},
+ {tm:"01:30",t:"Return to hotel & rest",n:"Hotel Des Indes, Menteng",q:"Hotel Des Indes Menteng Jakarta"}]},
 {d:"Day 2",date:"Wed, 27 Jan",iso:"2027-01-27",t:"Bandung day trip",s:[
  {tm:"08:00",t:"Whoosh to Bandung",n:"Depart Halim Station",q:"Halim Whoosh Station Jakarta",r:[["Whoosh tickets","https://www.kcic.co.id"]]},
  {tm:"09:30",t:"Arrive Bandung",n:"Padalarang → feeder to Bandung Station",q:"Padalarang Station Bandung"},
@@ -86,20 +89,20 @@ const DAYS = [
  {tm:"18:00",t:"Whoosh back to Jakarta",n:"Padalarang → Halim",q:"Padalarang Whoosh Station",r:[["Whoosh tickets","https://www.kcic.co.id"]]},
  {tm:"19:00",t:"Kedai Sate (dinner)",n:"Sate dinner",q:"Kedai Sate Jakarta",r:[["Reserve / info",BOOK("Kedai Sate Jakarta")]]}]},
 {d:"Day 3",date:"Thu, 28 Jan",iso:"2027-01-28",t:"Jakarta shopping & art",s:[
- {tm:"09:00",t:"Breakfast at a café",n:"Pick a café near the hotel",q:"cafe near Grand Thamrin Hotel Jakarta"},
+ {tm:"09:00",t:"Breakfast at a café",n:"Pick a café near the hotel",q:"cafe near Hotel Des Indes Menteng Jakarta"},
  {tm:"10:00–12:00",t:"Thamrin City",n:"Shopping",q:"Thamrin City Mall Jakarta"},
  {tm:"12:00–13:00",t:"Tuan Mudo",n:"Nasi Padang lunch",q:"Tuan Mudo Nasi Padang Jakarta",r:[["Reserve / info",BOOK("Tuan Mudo Nasi Padang Jakarta")]]},
- {tm:"14:00–16:00",t:"Kina Art Studio",n:"Pottery class",q:"Kina Art Studio Jakarta pottery",r:[["Book class",BOOK("Kina Art Studio Jakarta pottery")]]},
+ {tm:"14:00–16:00",t:"Perfume making",n:"Perfume-making workshop",q:"perfume making workshop Jakarta",r:[["Find & book workshop",BOOK("perfume making workshop Jakarta")]]},
  {tm:"16:00–17:30",t:"Perfume shopping",n:"Choose a spot nearby",q:"perfume shop Jakarta Thamrin"}]},
 {d:"Day 4",date:"Fri, 29 Jan",iso:"2027-01-29",t:"Spa & relaxation",s:[
- {tm:"09:00",t:"Breakfast at a café",n:"Pick a café near the hotel",q:"cafe near Grand Thamrin Hotel Jakarta"},
+ {tm:"09:00",t:"Breakfast at a café",n:"Pick a café near the hotel",q:"cafe near Hotel Des Indes Menteng Jakarta"},
  {tm:"10:00–13:00",t:"Taman Sari Royal Heritage Spa",n:"3-hour couple spa",q:"Taman Sari Royal Heritage Spa Jakarta",r:[["Book spa",BOOK("Taman Sari Royal Heritage Spa Jakarta")]]},
- {tm:"14:00–17:00",t:"Free & easy",n:"Shopping / café",q:"shopping mall near Grand Thamrin Hotel Jakarta"},
+ {tm:"14:00–17:00",t:"Free & easy",n:"Shopping / café",q:"shopping mall near Hotel Des Indes Menteng Jakarta"},
  {tm:"18:30",t:"Dinner at Kampung Kecil",n:"Dinner",q:"Kampung Kecil Restaurant Jakarta",r:[["Reserve / info",BOOK("Kampung Kecil Restaurant Jakarta")]]}]},
 {d:"Day 5",date:"Sat, 30 Jan",iso:"2027-01-30",t:"Last day in Jakarta",s:[
- {tm:"08:30",t:"Breakfast",n:"Near the hotel",q:"breakfast near Grand Thamrin Hotel Jakarta"},
+ {tm:"08:30",t:"Breakfast",n:"Near the hotel",q:"breakfast near Hotel Des Indes Menteng Jakarta"},
  {tm:"12:00",t:"Lunch at Pagi Sore",n:"Padang restaurant",q:"Pagi Sore Restaurant Jakarta",r:[["Reserve / info",BOOK("Pagi Sore Restaurant Jakarta")]]},
- {tm:"14:00",t:"Check-out & head to CGK",n:"Grand Thamrin Hotel → airport",q:"Soekarno-Hatta International Airport Terminal"},
+ {tm:"14:00",t:"Check-out & head to CGK",n:"Hotel Des Indes, Menteng → airport",q:"Soekarno-Hatta International Airport Terminal"},
  {tm:"Evening",t:"Fly back to KUL",n:"Check your flight time",q:"Soekarno-Hatta International Airport Terminal"}]}
 ];
 const tabs=document.getElementById("tabs"),dayEl=document.getElementById("day"),mapEl=document.getElementById("map");
@@ -125,6 +128,8 @@ dayEl.addEventListener("click",e=>{const b=e.target.closest(".stop");if(b)showSt
 const seen=new Set(),res=[];
 DAYS.forEach(d=>d.s.forEach(s=>(s.r||[]).forEach(a=>{const k=s.t+a[1];if(!seen.has(k)){seen.add(k);res.push([s,a,d])}})));
 document.getElementById("res").innerHTML=res.map(([s,a,d])=>`<div class="card"><b>${esc(s.t)}</b><p>${d.d} · ${d.date} · ${esc(s.tm)}</p><a class="btn r" target="_blank" rel="noopener" href="${a[1]}">🗓 ${esc(a[0])}</a> <a class="btn" target="_blank" rel="noopener" href="${G(s.q)}">Map</a></div>`).join("");
+const FOOD=[["Sate klatak","Goat satay with a salt rub, grilled on iron skewers","sate klatak Jakarta"],["Rahang tuna","Grilled tuna jaw","rahang tuna bakar Jakarta"],["Iga bakar","Grilled ribs (dish)","iga bakar Jakarta"],["Arti Rasa","Restaurant","Arti Rasa Restaurant Jakarta"],["Harlan Holden","Restaurant / café","Harlan Holden Jakarta"],["Bakso","Meatball soup","bakso Jakarta"],["Obihiro Nikudon","Japanese beef rice bowl","Obihiro Nikudon Jakarta"]];
+document.getElementById("food").innerHTML=FOOD.map(f=>`<div class="card"><b>${esc(f[0])}</b><p>${esc(f[1])}</p><a class="btn p" target="_blank" rel="noopener" href="${G(f[2])}">Map</a> <a class="btn r" target="_blank" rel="noopener" href="${BOOK(f[2])}">🗓 Reserve / info</a></div>`).join("");
 showDay(cur);
 </script>
 </body>
